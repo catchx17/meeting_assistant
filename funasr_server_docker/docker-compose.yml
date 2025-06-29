@@ -1,0 +1,9 @@
+services:
+  funasr:
+    image: registry.cn-hangzhou.aliyuncs.com/funasr_repo/funasr:funasr-runtime-sdk-online-cpu-0.1.9
+    ports:
+      - "10095:10095"
+    volumes:
+      - d:/FunASR/model:/workspace/models
+    privileged: true
+    command: bash ./FunASR/runtime/run_server_2pass.sh --certfile 0
